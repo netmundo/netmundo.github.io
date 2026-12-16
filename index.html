@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plataformas VIP • Links Oficiais</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #09120e;
+      --card-bg: #111f18;
+      --card-hover: #172b21;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --accent: #22c55e;
+      --accent-glow: rgba(34, 197, 94, 0.28);
+      --christmas-red: #ef4444;
+      --christmas-gold: #fbbf24;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-color);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(239, 68, 68, 0.14) 0%, transparent 55%),
+        radial-gradient(circle at 18% 28%, rgba(34, 197, 94, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 32%, rgba(251, 191, 36, 0.11) 0%, transparent 45%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 36px 16px 48px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      border-radius: 50%;
+      background: #ffffff;
+      animation: snow-fall linear infinite;
+      will-change: transform;
+    }
+
+    @keyframes snow-fall {
+      0% {
+        transform: translate3d(0, -12px, 0);
+      }
+      50% {
+        transform: translate3d(var(--drift, 14px), 50vh, 0);
+      }
+      100% {
+        transform: translate3d(calc(var(--drift, 14px) * -0.5), 105vh, 0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .snowflake {
+        animation: none;
+        display: none;
+      }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .top-update-notice {
+      font-size: 12.5px;
+      color: var(--christmas-gold);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .avatar-wrap {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--christmas-red), var(--christmas-gold), var(--accent));
+      box-shadow: 0 0 24px rgba(239, 68, 68, 0.25), 0 0 24px var(--accent-glow);
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      background: #0f172a;
+      display: block;
+    }
+
+    .badge-verified {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--christmas-gold);
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 460px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    /* Abas de Navegação */
+    .tabs-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--card-bg);
+      border: 1px solid rgba(251, 191, 36, 0.16);
+      padding: 6px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 11px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--christmas-red), var(--accent));
+      color: #ffffff;
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Barra de Busca */
+    .search-box {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 13px 16px 13px 42px;
+      color: var(--text-main);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--christmas-gold);
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.15);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--christmas-gold);
+      pointer-events: none;
+    }
+
+    /* Lista de Plataformas */
+    .platforms-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .platform-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 14px 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .platform-card:hover {
+      transform: translateY(-2px);
+      background: var(--card-hover);
+      border-color: rgba(251, 191, 36, 0.45);
+      box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.75), 0 0 18px rgba(34, 197, 94, 0.16);
+    }
+
+    .platform-card:active {
+      transform: scale(0.99);
+    }
+
+    .platform-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .platform-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 13px;
+      background: #182a20;
+      border: 1px solid rgba(251, 191, 36, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .platform-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .platform-fallback {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--christmas-gold);
+    }
+
+    .platform-info {
+      min-width: 0;
+    }
+
+    .platform-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+
+    .platform-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .platform-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(239, 68, 68, 0.18);
+      color: var(--christmas-gold);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+    }
+
+    .platform-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .platform-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--christmas-red), #dc2626);
+      color: #ffffff;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      transition: filter 0.2s;
+    }
+
+    .platform-card:hover .platform-cta {
+      filter: brightness(1.08);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      background: var(--card-bg);
+      border: 1px dashed var(--border-color);
+      border-radius: 16px;
+      color: var(--text-muted);
+      font-size: 14px;
+      display: none;
+    }
+
+    /* Seção Tutorial DNS */
+    .dns-banner {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.14), rgba(34, 197, 94, 0.12));
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .dns-banner h2 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .dns-banner p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .dns-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .dns-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .dns-device-badge {
+      background: rgba(239, 68, 68, 0.16);
+      color: var(--christmas-gold);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    .dns-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .dns-steps {
+      list-style: none;
+      counter-reset: passo;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dns-steps li {
+      counter-increment: passo;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .dns-steps li::before {
+      content: counter(passo);
+      min-width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--christmas-gold);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .copy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #09130e;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-top: 10px;
+    }
+
+    .copy-row code {
+      font-family: monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--christmas-gold);
+    }
+
+    .copy-btn {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent);
+      color: #051b0e;
+    }
+
+    .footer {
+      margin-top: 34px;
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    @media (max-width: 480px) {
+      .platform-card {
+        padding: 12px;
+      }
+      .platform-logo {
+        width: 48px;
+        height: 48px;
+      }
+      .platform-cta {
+        padding: 8px 11px;
+        font-size: 12px;
+      }
+      .tab-btn {
+        font-size: 12.5px;
+        padding: 10px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
+
+  <main class="container">
+    <header class="header">
+      <p class="top-update-notice">🎄 o site receberá novas atualizações e serão implantadas novas plataformas.</p>
+      <div class="avatar-wrap">
+        <img id="perfil-foto" src="" alt="Logo do Perfil" />
+      </div>
+      <div class="badge-verified">✦ Especial de Natal • Links Oficiais Verificados</div>
+      <h1 id="perfil-titulo">Plataformas VIP</h1>
+      <p id="perfil-descricao">Escolha uma das plataformas abaixo para acessar o site oficial .</p>
+    </header>
+
+    <!-- Menu de Abas -->
+    <nav class="tabs-nav" aria-label="Navegação principal">
+      <button type="button" class="tab-btn active" data-tab="aba-plataformas">
+        🎄 Plataformas
+      </button>
+      <button type="button" class="tab-btn" data-tab="aba-dns">
+        ❄️ Não abre? Ativar DNS
+      </button>
+    </nav>
+
+    <!-- ABA 1: PLATAFORMAS -->
+    <div id="aba-plataformas" class="tab-panel active">
+      <div class="search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="campo-busca" placeholder="Buscar plataforma pelo nome..." autocomplete="off" />
+      </div>
+
+      <section class="platforms-list" id="lista-plataformas"></section>
+
+      <div class="empty-state" id="sem-resultados">
+        Nenhuma plataforma encontrada com esse nome.
+      </div>
+    </div>
+
+    <!-- ABA 2: TUTORIAL DNS DO GOOGLE -->
+    <div id="aba-dns" class="tab-panel">
+      <div class="dns-banner">
+        <h2>Alguma plataforma não abriu ou ficou carregando?</h2>
+        <p>Algumas operadoras bloqueiam o acesso padrão. Ativando o <strong>DNS do Google</strong> no seu aparelho em menos de 30 segundos, todas as plataformas abrem normalmente e com mais velocidade.</p>
+      </div>
+
+      <!-- Android -->
+      <article class="dns-card">
+        <div class="dns-card-header">
+          <span class="dns-device-badge">ANDROID</span>
+          <h3>Celular Android (Samsung, Motorola, Xiaomi, etc.)</h3>
+        </div>
+        <ol class="dns-steps">
+          <li>Abra as <strong>Configurações</strong> do seu celular.</li>
+          <li>Vá em <strong>Conexões</strong> (ou <strong>Rede e Internet</strong>) &gt; <strong>Mais configurações de conexão</strong>.</li>
+          <li>Toque em <strong>DNS Privado</strong>.</li>
+          <li>Selecione <strong>Nome do host do provedor de DNS privado</strong>, digite o endereço abaixo e clique em <strong>Salvar</strong>:</li>
+        </ol>
+        <div class="copy-row">
+          <code>dns.google</code>
+          <button type="button" class="copy-btn" onclick="copiarTexto('dns.google', this)">Copiar</button>
+        </div>
+      </article>
+
+      <!-- iPhone -->
+      <article class="dns-card">
+        <div class="dns-card-header">
+          <span class="dns-device-badge">IPHONE / IOS</span>
+          <h3>iPhone ou iPad (Wi-Fi)</h3>
+        </div>
+        <ol class="dns-steps">
+          <li>Abra os <strong>Ajustes</strong> do iPhone e toque em <strong>Wi-Fi</strong>.</li>
+          <li>Toque no ícone <strong>( i )</strong> azul ao lado da rede Wi-Fi conectada.</li>
+          <li>Role até <strong>Configurar DNS</strong> e mude de <em>Automático</em> para <strong>Manual</strong>.</li>
+          <li>Remova os números antigos, toque em <strong>Adicionar Servidor</strong>, coloque os dois códigos abaixo e clique em <strong>Salvar</strong>:</li>
+        </ol>
+        <div class="copy-row">
+          <code>8.8.8.8</code>
+          <button type="button" class="copy-btn" onclick="copiarTexto('8.8.8.8', this)">Copiar Primário</button>
+        </div>
+        <div class="copy-row">
+          <code>8.8.4.4</code>
+          <button type="button" class="copy-btn" onclick="copiarTexto('8.8.4.4', this)">Copiar Secundário</button>
+        </div>
+      </article>
+
+      <!-- PC / Windows -->
+      <article class="dns-card">
+        <div class="dns-card-header">
+          <span class="dns-device-badge">COMPUTADOR</span>
+          <h3>Navegador Chrome / Edge no PC</h3>
+        </div>
+        <ol class="dns-steps">
+          <li>Abra os <strong>3 pontinhos</strong> no canto superior direito do navegador e vá em <strong>Configurações</strong>.</li>
+          <li>Clique em <strong>Privacidade e segurança</strong> &gt; <strong>Segurança</strong>.</li>
+          <li>Ative a opção <strong>Usar DNS seguro</strong>.</li>
+          <li>Escolha <strong>Com Google (Public DNS)</strong> na lista e recarregue a página da plataforma.</li>
+        </ol>
+      </article>
+    </div>
+
+    <footer class="footer">
+      © <span id="ano-atual"></span> • Todos os links direcionam para os sites oficiais.
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================================
+    // ÁREA DE CONFIGURAÇÃO
+    // Suba a pasta "logos" junto com o index.html no repositório do GitHub.
+    // Em "foto" e "logo", coloque APENAS o nome do arquivo salvo dentro da pasta "logos"
+    // (ex: "logo1.png", "plataforma2.jpg").
+    // =========================================================================
+
+    const PASTA_LOGOS = "logos";
+
+    const PERFIL = {
+      titulo: "Plataformas VIP",
+      descricao: "Clique na plataforma desejada abaixo para entrar diretamente pelo site oficial",
+      foto: "perfil.png", // Arquivo dentro da pasta "logos"
+      corDestaque: "#22c55e"
+    };
+
+    const PLATAFORMAS = [
+      {
+        nome: "5FFF.COM",
+        subtitulo: "Acesso rápido • Convite ativo",
+        tag: "top 1",
+        logo: "5fffbet.png",
+        linkConvite: "https://5fff.one/?pid=3105283498&fromPage=AGENCY_CENTER"
+      },
+      {
+        nome: "789BET",
+        subtitulo: "Acesso rápido • Convite ativo",
+        tag: "top 2",
+        logo: "789bet.png",
+        linkConvite: "https://gg789bet.com/?a=ou4s8994"
+      },
+      {
+        nome: "KK45.COM",
+        subtitulo: "Saques rápidos via Pix",
+        tag: "",
+        logo: "kk45.png",
+        linkConvite: "https://kk45555.com/?pid=571597217&fromPage=AGENCY_CENTER"
+      },
+      {
+        nome: "888F",
+        subtitulo: "Bônus de boas-vindas ativo",
+        tag: "",
+        logo: "888f.png",
+        linkConvite: "https://888fkkk.com/?a=39bbmbuw"
+      },
+      {
+        nome: "YU777",
+        subtitulo: "Acesso rápido • Convite ativo",
+        tag: "Top",
+        logo: "yu777.png",
+        linkConvite: "https://yu777.app/?pid=1932831453&fromPage=AGENCY_CENTER"
+      },
+      {
+        nome: "A28.COM",
+        subtitulo: "Acesso rápido • Convite ativo",
+        tag: "",
+        logo: "a28.png",
+        linkConvite: "https://a2819.com/?pid=1620545546&fromPage=AGENCY_CENTER"
+      },
+      {
+        nome: "5KKK.NET",
+        subtitulo: "Acesso rápido • Convite ativo",
+        tag: "",
+        logo: "5kkk.png",
+        linkConvite: "https://5kkk23.com/?pid=6007647595&fromPage=AGENCY_CENTER"
+      },
+      {
+        nome: "777AABB.COM",
+        subtitulo: "Acesso rápido • Convite ativo",
+        tag: "",
+        logo: "777aa.png",
+        linkConvite: "https://777aabb.com/?pid=3258991700&fromPage=AGENCY_CENTER"
+      },
+      {
+        nome: "66GG.NET",
+        subtitulo: "Acesso rápido • Convite ativo",
+        tag: "",
+        logo: "66gg.png",
+        linkConvite: "https://u19w4l.com/?pid=1309435218&fromPage=AGENCY_ONE"
+      },
+      {
+        nome: "3355BET",
+        subtitulo: "Acesso rápido • Convite ativo",
+        tag: "",
+        logo: "3355bet.png",
+        linkConvite: "https://www.3355bet52.com/?id=50244749"
+      },
+      {
+        nome: "K5BET.COM",
+        subtitulo: "Acesso rápido • Convite ativo",
+        tag: "",
+        logo: "k5bet.png",
+        linkConvite: "https://k5503.com/?pid=2906645542&fromPage=AGENCY_CENTER"
+      },
+      {
+        nome: "AA45.COM",
+        subtitulo: "Acesso rápido • Convite ativo",
+        tag: "",
+        logo: "aa45.png",
+        linkConvite: "https://aa45444.com/?pid=2843910242&fromPage=AGENCY_CENTERm"
+      },
+      {
+        nome: "BETWEB.COM",
+        subtitulo: "Acesso rápido • Convite ativo",
+        tag: "",
+        logo: "betweb.png",
+        linkConvite: "https://betweb43.com/?id=27402073"
+      },
+      {
+        nome: "XX666.COM",
+        subtitulo: "Acesso rápido • Convite ativo",
+        tag: "",
+        logo: "xx666aaa.png",
+        linkConvite: "https://xx666aaa.com/?pid=955673083&fromPage=AGENCY_CENT"
+      },
+      {
+        nome: "771B.COM",
+        subtitulo: "Acesso rápido • Convite ativo",
+        tag: "",
+        logo: "771b.png",
+        linkConvite: "https://771bjoy.com/?a=t2a7e5qo"
+      },
+      {
+        nome: "SMBET.COM",
+        subtitulo: "Acesso rápido • Convite ativo",
+        tag: "",
+        logo: "smbet.png",
+        linkConvite: "https://smbet.com?code=07609751"
+      },
+      {
+        nome: "FF345.NET",
+        subtitulo: "Acesso rápido • Convite ativo",
+        tag: "",
+        logo: "ff345.png",
+        linkConvite: "https://2ff345.com/?pid=1115844614&fromPage=AGENCY_CENTER"
+      },
+      {
+        nome: "AA222.ORG",
+        subtitulo: "Acesso rápido • Convite ativo",
+        tag: "",
+        logo: "aa222.png",
+        linkConvite: "https://11aa222.com/?pid=5593914675&fromPage=AGENCY_CENTER"
+      },
+      {
+        nome: "76K.COM",
+        subtitulo: "Acesso rápido • Convite ativo",
+        tag: "",
+        logo: "76k.png",
+        linkConvite: "https://76k003.com/?pid=1128007605&fromPage=AGENCY_CENTER"
+      },
+      {
+        nome: "788U.com",
+        subtitulo: "Acesso rápido • Convite ativo",
+        tag: "",
+        logo: "788u.png",
+        linkConvite: "https://788u.social/?a=laf5nskt"
+      }
+    ];
+
+    // =========================================================================
+    // FIM DA ÁREA DE CONFIGURAÇÃO
+    // =========================================================================
+
+    (function criarNeveLeve() {
+      const snowLayer = document.getElementById("snow-layer");
+      if (!snowLayer) return;
+      const totalFlocos = 26;
+      for (let i = 0; i < totalFlocos; i++) {
+        const floco = document.createElement("span");
+        floco.className = "snowflake";
+        const tamanho = (Math.random() * 3.5 + 2).toFixed(1);
+        const duracao = (Math.random() * 8 + 9).toFixed(1);
+        const atraso = (Math.random() * -12).toFixed(1);
+        const esquerda = (Math.random() * 100).toFixed(2);
+        const opacidade = (Math.random() * 0.35 + 0.15).toFixed(2);
+        const deriva = ((Math.random() - 0.5) * 32).toFixed(1) + "px";
+
+        floco.style.width = `${tamanho}px`;
+        floco.style.height = `${tamanho}px`;
+        floco.style.left = `${esquerda}%`;
+        floco.style.opacity = opacidade;
+        floco.style.animationDuration = `${duracao}s`;
+        floco.style.animationDelay = `${atraso}s`;
+        floco.style.setProperty("--drift", deriva);
+        snowLayer.appendChild(floco);
+      }
+    })();
+
+    function resolverCaminhoLogo(arquivo) {
+      if (!arquivo) return "";
+      const pastaLimpa = PASTA_LOGOS.replace(/^\/+|\/+$/g, "");
+      const arquivoLimpo = arquivo.replace(/^\/+/, "");
+      return pastaLimpa ? `${pastaLimpa}/${arquivoLimpo}` : arquivoLimpo;
+    }
+
+    document.documentElement.style.setProperty("--accent", PERFIL.corDestaque);
+    document.getElementById("perfil-titulo").textContent = PERFIL.titulo;
+    document.getElementById("perfil-descricao").textContent = PERFIL.descricao;
+    document.getElementById("perfil-foto").src = resolverCaminhoLogo(PERFIL.foto);
+    document.getElementById("ano-atual").textContent = new Date().getFullYear();
+
+    // Controle das Abas
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach((b) => b.classList.remove("active"));
+        tabPanels.forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Função de Copiar DNS
+    function copiarTexto(texto, botao) {
+      navigator.clipboard.writeText(texto).then(() => {
+        const textoOriginal = botao.textContent;
+        botao.textContent = "Copiado!";
+        setTimeout(() => {
+          botao.textContent = textoOriginal;
+        }, 1800);
+      });
+    }
+
+    // Renderização das Plataformas
+    const listaEl = document.getElementById("lista-plataformas");
+    const buscaEl = document.getElementById("campo-busca");
+    const vazioEl = document.getElementById("sem-resultados");
+
+    function renderizarPlataformas(filtro = "") {
+      listaEl.innerHTML = "";
+      const termo = filtro.trim().toLowerCase();
+
+      const filtradas = PLATAFORMAS.filter((item) =>
+        item.nome.toLowerCase().includes(termo) ||
+        (item.subtitulo && item.subtitulo.toLowerCase().includes(termo)) ||
+        (item.tag && item.tag.toLowerCase().includes(termo))
+      );
+
+      if (filtradas.length === 0) {
+        vazioEl.style.display = "block";
+        return;
+      }
+
+      vazioEl.style.display = "none";
+
+      filtradas.forEach((item) => {
+        const card = document.createElement("a");
+        card.className = "platform-card";
+        card.href = item.linkConvite;
+        card.target = "_blank";
+        card.rel = "noopener noreferrer";
+
+        const inicial = item.nome.charAt(0).toUpperCase();
+        const caminhoLogo = resolverCaminhoLogo(item.logo);
+
+        card.innerHTML = `
+          <div class="platform-left">
+            <div class="platform-logo">
+              <img
+                src="${caminhoLogo}"
+                alt="Logo ${item.nome}"
+                loading="lazy"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+              />
+              <span class="platform-fallback" style="display:none;">${inicial}</span>
+            </div>
+            <div class="platform-info">
+              <div class="platform-title-row">
+                <span class="platform-name">${item.nome}</span>
+                ${item.tag ? `<span class="platform-tag">${item.tag}</span>` : ""}
+              </div>
+              <div class="platform-sub">${item.subtitulo || "Clique para acessar com convite"}</div>
+            </div>
+          </div>
+          <span class="platform-cta">
+            Acessar
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </span>
+        `;
+
+        listaEl.appendChild(card);
+      });
+    }
+
+    buscaEl.addEventListener("input", (e) => {
+      renderizarPlataformas(e.target.value);
+    });
+
+    renderizarPlataformas();
+  </script>
+</body>
+</html>
